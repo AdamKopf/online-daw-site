@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Nasza piosenka</title>
+    <script type="module" crossorigin src="./assets/index-CkPcwpWb.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C0_jwksW.css">
+  </head>
+  <body>
+    <header>
+      <h1 id="title">Nasza piosenka</h1>
+      <div class="status">
+        <span id="pill" class="pill">łączę…</span>
+        <span id="commit" class="muted">commit –</span>
+        <span id="latency" class="muted">– ms</span>
+        <span id="who" class="muted"></span>
+        <span id="present" class="muted"></span>
+      </div>
+    </header>
+
+    <section id="gate" class="panel">
+      <p class="lead">Kim jesteś?</p>
+      <form id="name-form" class="row">
+        <input id="name-input" placeholder="Twoje imię" autocomplete="off" required />
+        <select id="kind-input">
+          <option value="parent">Rodzic</option>
+          <option value="kid">Dziecko</option>
+        </select>
+        <button type="submit">Zaczynamy</button>
+      </form>
+      <p id="key-info" class="muted small" hidden></p>
+    </section>
+
+    <section id="projects" class="panel" hidden>
+      <div class="row">
+        <h2>Projekty</h2>
+        <form id="create-form" class="row">
+          <input id="project-name" placeholder="Nowa piosenka" autocomplete="off" />
+          <button type="submit">Załóż</button>
+        </form>
+        <form id="join-form" class="row">
+          <input id="join-token" placeholder="token zaproszenia" autocomplete="off" />
+          <button type="submit">Dołącz</button>
+        </form>
+      </div>
+      <ul id="project-list" class="projects"></ul>
+    </section>
+
+    <section id="studio" class="panel" hidden>
+      <div class="row">
+        <h2 id="studio-name"></h2>
+        <button id="invite-btn" class="ghost">Zaproś</button>
+        <button id="back-btn" class="ghost">Projekty</button>
+      </div>
+      <p id="invite-out" class="muted small" hidden></p>
+      <div class="row transport">
+        <button id="play" class="play">▶</button>
+        <label class="muted small">BPM <input id="bpm" type="number" min="40" max="200" /></label>
+        <span class="muted small">loop 4 takty · siatka 1/16</span>
+        <span id="audio-hint" class="muted small"></span>
+      </div>
+      <div id="timeline" class="timeline" aria-label="ścieżki i klipy"></div>
+      <div id="editor" class="editor" hidden>
+        <div class="row editor-head">
+          <h3 id="clip-name"></h3>
+          <button id="close-editor" class="ghost">Zamknij</button>
+        </div>
+        <div id="grid" class="grid" aria-label="edytor klipu"></div>
+      </div>
+    </section>
+
+  </body>
+</html>
